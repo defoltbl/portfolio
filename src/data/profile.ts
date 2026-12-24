@@ -25,14 +25,14 @@ export const person = {
   role: "Junior Software Developer",
   headline: "Junior Software Developer – backend & cloud, with a research background in AI/ML.",
   lede: "MSc Computer Science (Honours) · published at two international conferences.",
-  location: "Prague / Mladá Boleslav, Czech Republic",
+  location: "Prague, Czech Republic",
   email: "andrii.maksymenko.d@gmail.com",
   cv: "/cv",                                        // served from the private cv repository (vercel.json rewrite)
   site: "https://andrii-maksymenko.com",
 };
 
 export const mailto =
-  `mailto:${person.email}?subject=Junior%20Software%20Developer%20role&body=Hi%20Andrii%2C`;
+  `mailto:${person.email}?subject=Hello&body=Hi%20Andrii%2C`;
 
 export const profiles: Link[] = [
   { label: "GitHub", href: "https://github.com/defoltbl" },
@@ -59,9 +59,9 @@ export const skills: SkillGroup[] = [
 ];
 
 export const experience: Entry[] = [
-  { title: "Machine Learning Research Intern (Pre-Diploma Practice)", org: "TOV NVO “Diskret”", when: "Sep 2025 – Apr 2026 · Remote", body: "Applied research and implementation for the MSc thesis project (hybrid RL/IL game AI): literature review, model implementation and experimental evaluation." },
-  { title: "Software Engineering Intern (Production Practice)", org: "PP NVP “Kare”", when: "Sep 2023 – Mar 2024 · Remote", body: "Practical training at an electronics R&D company; completed an individual technical assignment analyzing and extending an indie game project – architecture, design patterns and framework selection." },
-  { title: "Research Intern, Computer Vision (Production Practice)", org: "NGO “Educational Fund KIPSOLID”", when: "Apr 2023 – Aug 2023 · Remote", body: "Researched assistive computer-vision technologies for visually impaired users – object detection and text recognition – as part of an applied research assignment." },
+  { title: "Machine Learning Research Intern (Pre-Diploma Practice)", org: "TOV NVO “Diskret”", when: "Nov 2025 – Jan 2026 · Remote", body: "Applied research and implementation for the MSc thesis project (hybrid RL/IL game AI): literature review, model implementation and experimental evaluation." },
+  { title: "Software Engineering Intern (Production Practice)", org: "PP NVP “Kare”", when: "Dec 2023 – Mar 2024 · Remote", body: "Practical training at an electronics R&D company; completed an individual technical assignment analyzing and extending an indie game project – architecture, design patterns and framework selection." },
+  { title: "Research Intern, Computer Vision (Production Practice)", org: "NGO “Educational Fund KIPSOLID”", when: "May 2023 – Aug 2023 · Remote", body: "Researched assistive computer-vision technologies for visually impaired users – object detection and text recognition – as part of an applied research assignment." },
 ];
 
 export const education: Entry[] = [
