@@ -1,7 +1,7 @@
 ---
 name: JobHelper
 tag: AI job-search assistant · native macOS app
-summary: A desktop app that finds job postings, scores them against a CV, writes a tailored CV and cover letter for the good matches, tracks replies from a read-only mailbox, and fills in application forms in the user's own browser. Five agents and an assistant run on a Claude subscription through the Claude Agent SDK; every piece of text the model writes is checked in plain code against the CV. Packaged as a native .app with a WidgetKit desktop widget, 1,900+ offline tests and CI.
+summary: A desktop app that finds job postings, scores them against a CV, writes a tailored CV and cover letter for the good matches, tracks replies from a read-only mailbox, prepares for interviews, and fills in application forms in the user's own browser. Five agents and an assistant run on a Claude subscription through the Claude Agent SDK; every piece of text the model writes is checked in plain code against the CV, and each cover letter the app writes gets a second check by Claude. Packaged as a native .app with a WidgetKit desktop widget, 5,000+ offline tests and CI.
 categories: [Desktop, AI/ML]
 stack: [Python, PySide6 / Qt Quick, Claude Agent SDK, Swift / WidgetKit, SQLite, AES-256-GCM, pytest, GitHub Actions]
 source: https://github.com/defoltbl/JobHelper
@@ -11,9 +11,9 @@ facts:
   - label: Role
     value: "Sole developer – design, code, tests, docs"
   - label: Platform
-    value: "macOS app (.app) with a desktop widget"
+    value: "macOS app with a desktop widget · version 1.4.0"
   - label: Size
-    value: "75 Python modules · 1,900+ tests · 200 commits"
+    value: "80+ Python modules · 5,000+ tests · 370+ commits"
   - label: Licence
     value: "PolyForm Noncommercial 1.0.0"
 ---
@@ -35,10 +35,14 @@ every decision to the person – and that never sends anything in their name.
   Each posting gets a 0–100 score with the reason in words.
 - **Documents per job.** An adapted CV and a cover letter in the person's own Word layout,
   written by Claude and then checked against the master CV.
+- **Interview preparation.** For one interview, a sheet of likely questions and answers built
+  from the CV and the posting – one for a talk with HR, one for a talk with a specialist.
 - **Applications tracked by email.** Replies are read from the mailbox (read-only over IMAP),
   classified, and filed to the right application.
 - **An assistant that fills forms.** It writes into the empty fields of an application form in
-  the person's own browser, and never presses Submit.
+  the person's own browser – Chrome, Brave, Edge, Opera or Safari – and never presses Submit.
+- **A weekly run.** macOS can run a search and an email scan once a week, with the window
+  closed.
 
 ![The pipeline: five agents, and what each one keeps](../../assets/jobhelper/code_pipeline.png "diagram")
 
@@ -47,7 +51,10 @@ every decision to the person – and that never sends anything in their name.
 **The model proposes, the code decides.** A prompt that says "do not invent" is not a
 guarantee. Every adapted CV, letter and form answer is checked after the model wrote it: a
 term of the posting stated as experience that the CV does not support is sent back once, and
-whatever remains is shown to the person instead of being silently removed.
+whatever remains is shown to the person instead of being silently removed. Plain code cannot
+judge everything, so in version 1.4.0 Claude also compares each letter the app writes with the CV
+and the person's notes, and the job window lists the details they do not show – a method, an
+effect, two facts joined into one – before the person sends it.
 
 ![How a text is kept inside what the CV shows](../../assets/jobhelper/code_honesty.png "diagram")
 
@@ -79,9 +86,12 @@ approved. The mailbox is only ever read.
   container).
 - **Measured, not guessed.** Rules that skip work were measured on real data before they
   shipped: on 150 days of real mail, the email filter asks the model about 242 messages
-  instead of 661, and no filed reply is lost.
-- **Tested like a product.** 1,900+ offline tests in temporary folders, including the window
+  instead of 661, and no filed reply is lost. The letter check by Claude was measured with
+  real calls on a fresh set of 24 invented letters: in each of three runs it found all 12
+  planted details and raised no false alarm on the 12 clean ones.
+- **Tested like a product.** 5,000+ offline tests in temporary folders, including the window
   itself and a test area of real forms in a real browser engine. GitHub Actions runs them on
-  macOS after every push, and a pre-push check stops anything private from being published.
+  macOS for every pull request and every push to main, and a pre-push check stops anything
+  private from being published.
 
 ![The desktop widget (medium size), with invented sample data](../../assets/jobhelper/widget_medium.png "natural")

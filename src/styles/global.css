@@ -112,7 +112,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)
   font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08;
   letter-spacing: -0.02em; max-width: 20ch;
 }
-.hero h1, .contact h2 { text-wrap: balance; }
+.hero h1 { text-wrap: balance; }
 .lede { color: var(--muted); font-size: clamp(1rem, 2vw, 1.18rem); margin-top: 22px; max-width: 52ch; }
 .hero .lede { max-width: 62ch; }
 
@@ -217,7 +217,6 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px)
 .inline-link:hover { text-decoration: underline; }
 
 /* ---------- Contact ---------- */
-.contact h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 3.5vw, 2.3rem); letter-spacing: -0.02em; max-width: 18ch; }
 .contact .lede { margin-top: 14px; }
 .loc { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); margin-top: 26px; }
 
